@@ -1,4 +1,3 @@
-
 .pulse:hover, 
 .pulse:focus {
   animation: pulse 1s;
@@ -6,29 +5,14 @@
 }
 
 @keyframes pulse {
-  0% { box-shadow: 0 0 0 0 var(--hover); }
-}
-
-$colors: (
-  pulse: #ef6eae, 
-);
-
-@each $button, $color in $colors {
-  .#{$button} {
-    --color: #{$color};
-    --hover: #{adjust-hue($color, 45deg)};
-  }
+  0% { box-shadow: 0 0 0 0 #{adjust-hue(#ef6eae, 45deg)}; }
 }
 
 button {  
-  color: var(--color);
-  transition: 0.25s;
-  
-  &:hover,
-  &:focus { 
-    border-color: var(--hover);
-    color: #fff;
-  }
+  color: #ef6eae;
+  transition: 0.25s;  
+    border-color: #ef6eae;
+    color: #ef6eae;
 }
 
 body {
@@ -36,7 +20,6 @@ body {
   background: hsl(227, 10%, 10%);
   font: 300 1em 'Fira Sans', sans-serif;
   
-  // Center everything ever
   justify-content: center;
   align-content: center;
   align-items: center;
@@ -45,7 +28,6 @@ body {
   display: flex;
 }
 
-// Basic button styles
 button {
   background: none;
   border: 2px solid;
